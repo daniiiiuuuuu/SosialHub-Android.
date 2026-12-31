@@ -1,5 +1,3 @@
-
-
 name: Build SosialHub APK
 
 on:
@@ -26,6 +24,16 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -o SosialHub_Android_Files.zip -d .
+          # pakai index.html terbaru dari repo
+          git checkout -- app/src/main/assets/index.html
+
+      - name: Pasang ikon
+        run: |
+          cd app/src/main
+          unzip -o assets/SosialHub_Ikon_Android.zip
+          rm assets/SosialHub_Ikon_Android.zip
+          find res -name 'ic_launcher*.webp' -delete
+          sed -i -E 's/android:(icon|roundIcon)="[^"]*"//g; s/<application/<application android:icon="@mipmap\/ic_launcher" android:roundIcon="@mipmap\/ic_launcher_round"/' AndroidManifest.xml
 
       - name: Set up Java
         uses: actions/setup-java@v5
